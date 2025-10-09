@@ -13,9 +13,14 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 {
     internal class Program
     {
-        static int health = 100;
-        static int shield = 100;
+        static int health;
+        static int minHealth = 0;
+        static int maxHealth = 100;
+        static int shield;
+        static int minShield = 0;
+        static int maxShield = 100;
         static int lives = 3;
+        static int leftoverDamage = 0;
 
         static int xp = 0;
         static int level = 1;
@@ -77,30 +82,40 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 
         static void TakeDamage(int damage)
         {
-            if (shield > 0)
+            
+
+            if (shield > minShield)
             {
                 shield = shield - damage;
-            }
+                leftoverDamage = damage - shield;
 
-            else if (shield <= 0)
+            }
+            else if (shield <= minShield)
             {
-                health = health - damage;
+
+                health = health - leftoverDamage;
+
+
                 //health and shield need a range, Google this.
             }
+           
+
+            
 
         }
 
         static void Heal(int healingAmount)
         {
-            if (health > 100)
+            if (health > maxHealth)
             {
-
+                health = maxHealth;
             }
-            else if (health < 99)
+            else if (health < maxHealth)
             {
                 health = health + healingAmount;
 
             }
+            
         }
 
         static void RegenerateShield(int regenerateAmount)
@@ -129,7 +144,12 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
             Console.WriteLine($"Health: {healthStatus}, Shield: {shield}, Lives {lives}");
             Console.WriteLine($"Level: {level}, XP: {xp}");
 
-            if (health <= 10)
+            if (health <= 0)
+            {
+                health = 0;
+                healthStatus = "Dead";
+            }
+            else if (health <= 10)
             {
                 healthStatus = "Imminant Danger";
             }
