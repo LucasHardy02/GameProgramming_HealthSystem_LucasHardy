@@ -20,7 +20,7 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
         static int minShield = 0;
         static int maxShield = 100;
         static int lives = 3;
-        static int leftoverDamage = 0;
+        
 
         static int xp = 0;
         static int level = 1;
@@ -48,33 +48,15 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
         static void IncreaseXP(int exp)
         {
             xp = xp + exp;
+            int levelupCost = level * 100;
 
-
-            if (exp >= 100)
+            while (xp >= levelupCost)
             {
                 level = level + 1;
-                exp = exp - 100;
+                xp = xp - levelupCost;
+                levelupCost = level * 100;
             }
-            else if (exp >= 200)
-            {
-                level = level + 1;
-                exp = exp - 200;
-            }
-            else if (exp >= 300)
-            {
-                level = level + 1;
-                exp = exp - 300;
-            }
-            else if (exp >= 400)
-            {
-                level = level + 1;
-                exp = exp - 400;
-            }
-            else if (exp >= 500)
-            {
-                level = level + 1;
-                exp = exp - 500;
-            }
+            
 
         }
 
@@ -82,18 +64,32 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 
         static void TakeDamage(int damage)
         {
-            
+            int leftoverDamage = damage - shield;
+            if (damage <  0)
+            {
+                damage = 0;
+                leftoverDamage = 0;
+            }
 
-            if (shield > minShield)
+            if (shield >= damage)
             {
                 shield = shield - damage;
-                leftoverDamage = damage - shield;
+                
 
             }
-            else if (shield <= minShield)
+            else if (shield < damage)
             {
+                shield = minShield;
 
-                health = health - leftoverDamage;
+                if (health >= leftoverDamage)
+                {
+                    health = health - leftoverDamage;
+                }
+                else if (health < leftoverDamage)
+                {
+                    health = minHealth;
+                }
+                    
 
 
                 //health and shield need a range, Google this.
@@ -106,6 +102,11 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 
         static void Heal(int healingAmount)
         {
+            if (healingAmount < 0)
+            {
+                healingAmount = 0;
+            }
+
             if (health > maxHealth)
             {
                 health = maxHealth;
@@ -120,14 +121,20 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 
         static void RegenerateShield(int regenerateAmount)
         {
-            if (shield > 100)
+            if (regenerateAmount < 0)
             {
-
+                regenerateAmount = 0;
             }
-            else if (health < 99)
+
+            if (shield < 99)
             {
                 shield = shield + regenerateAmount;
             }
+            else if (shield > 100)
+            {
+
+            }
+           
         }
 
         static void Revive()
