@@ -36,11 +36,45 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
         static void Main(string[] args)
         {
             ShowHUD();
-
-
             UnitTestHealthSystem();
             UnitTestXPSystem();
             ShowHUD();
+            ResetGame();
+            ShowHUD();
+            Console.WriteLine("You take 50 damage in combat!");
+            TakeDamage(50);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("You take another 75 damage in combat!");
+            TakeDamage(75);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("You're not very good at this combat thing so you decide to heal up 100hp instead.");
+            Heal(100);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("In one hit, you get taken down entirely, depleting all of your health.");
+            TakeDamage(100);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("You now must be revived.");
+            Revive();
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("You take another 100 damage, losing your shield.");
+            TakeDamage(100);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("Good thing you have a shield potion! you regen 50 shield.");
+            RegenerateShield(50);
+            Console.ReadKey(true);
+            ShowHUD();
+            Console.WriteLine("Because of your relentlessness, your opponent admits defeat. You win by default. You get 120 xp.");
+            IncreaseXP(120);
+            Console.ReadKey(true);
+            ShowHUD();
+
+
 
         }
 
@@ -106,15 +140,20 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
             {
                 healingAmount = 0;
             }
+            else if (healingAmount > 100)
+            {
+                healingAmount = 100;
+            }
+
+            health = health + healingAmount;
 
             if (health > maxHealth)
             {
                 health = maxHealth;
             }
-            else if (health < maxHealth)
+            else if (health < minHealth)
             {
-                health = health + healingAmount;
-
+                health = minHealth;
             }
             
         }
@@ -148,8 +187,6 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
         }
         static void ShowHUD()
         {
-            Console.WriteLine($"Health: {healthStatus}, Shield: {shield}, Lives {lives}");
-            Console.WriteLine($"Level: {level}, XP: {xp}");
 
             if (health <= 0)
             {
@@ -177,6 +214,12 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
                 healthStatus = "Pefect Health!";
             }
 
+            Console.WriteLine($"Health: {healthStatus}, Shield: {shield}, Lives {lives}");
+            Console.WriteLine($"Level: {level}, XP: {xp}");
+
+
+            Console.ReadKey(true);
+            Console.Clear();
 
 
 
@@ -352,6 +395,15 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 
             Debug.WriteLine("Unit testing XP / Level Up System completed.");
             Console.Clear();
+        }
+
+        static void ResetGame()
+        {
+            health = maxHealth;
+            shield = maxShield;
+            lives = 3;
+            xp = 0;
+            level = 1;
         }
     }
 
