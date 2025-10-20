@@ -13,7 +13,7 @@ namespace GameProgramming_C_HealthSystem_LucasHardy
 {
     internal class Program
     {
-        static int health;
+        static int health = 100;
         static int minHealth = 0;
         static int maxHealth = 100;
         static int shield;
